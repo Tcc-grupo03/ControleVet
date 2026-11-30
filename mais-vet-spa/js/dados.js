@@ -202,3 +202,47 @@ export function obterPacientes() {
     }))
   );
 }
+
+const CHAVE_AGENDA = 'maisvet-agenda';
+const  STATUS_AGENDAMENTO = ['aguardando', 'confirmado', 'em-atendimento', 'concluido', 'cancelado'];
+
+ export function dataHoje() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth() + 1).padStart(2, '0');
+  const dia = String(agora.getDate()).padStart(2, '0');
+  return `${ano}-${mes}-${dia}`;
+}
+
+ export function salvarAgenda(agenda) {
+  localStorage.setItem(CHAVE_AGENDA, JSON.stringify(agenda));
+}
+
+export function carregarAgenda() {
+  const dados = localStorage.getItem(CHAVE_AGENDA);
+  if (!dados) return [];
+
+  let agenda;
+  try{
+    agenda = JSON.parse(dados);
+  } catch {
+    throw new Error('A agenda salva está inválida. Limpe os dados do navegador para continuar. ')
+  }
+
+  const agendaValida = Array.isArray(agenda) && agenda.every(item => item &&
+    typeof item.id === 'string' &&
+    typeof item.pacienteId === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(item.data) &&
+    /^\d{2}:\d{2}$/.test(item.hora) &&
+    typeof item.duracao === 'number' &&
+    typeof item.tipo === 'string' &&
+    typeof item.profissional === 'string' &&
+    STATUS_AGENDAMENTO.includes(item.status)
+  );
+
+  if (!agendaValida) {
+    throw new Error('A agenda salva está inválida. Limpe os dados do navegador para continuar')
+  }
+
+  return agenda;
+}
