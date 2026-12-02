@@ -11,16 +11,16 @@
   </section>
 
   <section class="cards" aria-label="Resumo dos atendimentos">
-    <article class="card"><span>Atendimentos hoje</span><strong>12</strong></article>
-    <article class="card"><span>Confirmados</span><strong>8</strong></article>
-    <article class="card"><span>Aguardando confirmação</span><strong>3</strong></article>
-    <article class="card"><span>Vagas disponíveis</span><strong>5</strong></article>
+    <article class="card"><span>Atendimentos hoje</span><strong id="agenda-total">0</strong></article>
+    <article class="card"><span>Confirmados</span><strong id="agenda-confirmados">0</strong></article>
+    <article class="card"><span>Aguardando confirmação</span><strong id="agenda-aguardando">0</strong></article>
+    <article class="card"><span>Vagas disponíveis</span><strong id="agenda-vagas">5</strong></article>
   </section>
 
   <section class="agenda-filtros" aria-label="Filtros da agenda">
     <div class="agenda-data">
       <button class="agenda-seta" type="button" aria-label="Dia anterior">‹</button>
-      <strong>Terça-feira, 20 de outubro</strong>
+      <strong id="agenda-data-titulo">Hoje</strong>
       <button class="agenda-seta" type="button" aria-label="Próximo dia">›</button>
       <button class="btn-secundario" type="button">Hoje</button>
     </div>
@@ -49,81 +49,7 @@
       </div>
     </header>
 
-    <div class="agenda-linha">
-      <time class="agenda-horario">08:00</time>
-      <div class="agenda-slot"></div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">08:30</time>
-      <div class="agenda-slot">
-        <article class="agenda-consulta concluida">
-          <div class="agenda-paciente">
-            <span class="agenda-avatar" aria-hidden="true">BE</span>
-            <div class="agenda-detalhes"><strong>Bento · Consulta clínica</strong><small>Pedro Lima · Dr. Rafael Alves</small></div>
-          </div>
-          <div class="agenda-info"><span class="selo agenda-status concluido">Concluído</span><span class="agenda-duracao">30 min</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">09:00</time>
-      <div class="agenda-slot">
-        <article class="agenda-consulta">
-          <div class="agenda-paciente">
-            <span class="agenda-avatar" aria-hidden="true">ME</span>
-            <div class="agenda-detalhes"><strong>Mel · Consulta clínica</strong><small>Juliana Santos · Dra. Marina Costa</small></div>
-          </div>
-          <div class="agenda-info"><span class="selo agenda-status">Em atendimento</span><span class="agenda-duracao">45 min</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">09:30</time>
-      <div class="agenda-slot">
-        <article class="agenda-consulta confirmada">
-          <div class="agenda-paciente">
-            <span class="agenda-avatar" aria-hidden="true">TH</span>
-            <div class="agenda-detalhes"><strong>Thor · Ultrassonografia</strong><small>Lucas Ferreira · Dra. Beatriz Souza</small></div>
-          </div>
-          <div class="agenda-info"><span class="selo agenda-status confirmado">Confirmado</span><span class="agenda-duracao">60 min</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">10:00</time>
-      <div class="agenda-slot"></div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">10:30</time>
-      <div class="agenda-slot">
-        <article class="agenda-consulta confirmada">
-          <div class="agenda-paciente">
-            <span class="agenda-avatar" aria-hidden="true">LU</span>
-            <div class="agenda-detalhes"><strong>Luna · Vacinação</strong><small>Ana Oliveira · Dr. Rafael Alves</small></div>
-          </div>
-          <div class="agenda-info"><span class="selo agenda-status confirmado">Confirmado</span><span class="agenda-duracao">30 min</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">11:00</time>
-      <div class="agenda-slot"></div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">11:30</time>
-      <div class="agenda-slot">
-        <article class="agenda-consulta">
-          <div class="agenda-paciente">
-            <span class="agenda-avatar" aria-hidden="true">NI</span>
-            <div class="agenda-detalhes"><strong>Nina · Retorno</strong><small>Fernanda Rocha · Dra. Marina Costa</small></div>
-          </div>
-          <div class="agenda-info"><span class="selo agenda-status">Aguardando</span><span class="agenda-duracao">30 min</span></div>
-        </article>
-      </div>
-    </div>
-    <div class="agenda-linha">
-      <time class="agenda-horario">12:00</time>
-      <div class="agenda-slot"></div>
-    </div>
+      <div id="agenda-lista"></div>
+      
   </section>
 </div>
