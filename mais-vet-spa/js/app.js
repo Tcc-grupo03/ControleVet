@@ -2,6 +2,7 @@ import { iniciarPacientes } from "./pacientes.js";
 import { iniciarProcedimentos } from "./procedimentos.js";
 import { iniciarClientes } from "./clientes.js";
 import { rotas } from "./rotas.js";
+import { iniciarAgenda} from "./agenda.js";
 
 const conteudo = document.getElementById('conteudo');
 const menu = document.getElementById('menu');
@@ -94,7 +95,8 @@ const iniciadores = {
   '#login': iniciarLogin,
   '#pacientes': iniciarPacientes,
   '#procedimentos': iniciarProcedimentos,
-  '#clientes': iniciarClientes
+  '#clientes': iniciarClientes,
+  '#agenda' : iniciarAgenda
 };
 
 document.getElementById('btn-sair').addEventListener('click', () => {
