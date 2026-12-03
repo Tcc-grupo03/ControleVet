@@ -398,6 +398,11 @@ a:hover {
   border-color: var(--cor-primaria);
 }
 
+.btn-secundario:hover {
+  background: var(--cor-primaria-hover);
+  color: var(--cor-branca);
+}
+
 input,
 select {
   padding: var(--espaco-5) var(--espaco-6);
@@ -1046,6 +1051,18 @@ label {
   color: var(--cor-texto-agenda);
   font-size: var(--fonte-compacta-secundaria);
   white-space: nowrap;
+}
+
+.prontuario-registro-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--espaco-3);
+}
+
+.prontuario-editar {
+  padding: var(--espaco-2) var(--espaco-4);
+  font-size: var(--fonte-compacta);
 }
 
 .prontuario-profissional {

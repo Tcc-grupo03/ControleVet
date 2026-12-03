@@ -17,6 +17,7 @@ export function iniciarProcedimentos() {
     const contadorHistorico = document.getElementById('contador-historico-prontuario');
     const mensagem = document.getElementById('mensagem-prontuario');
     const botaoSalvar = document.getElementById('salvar-prontuario');
+    const botaoCancelarEdicao = document.getElementById('cancelar-edicao-prontuario');
     const pacienteSolicitadoId = sessionStorage.getItem(CHAVE_PACIENTE_PRONTUARIO_SELECIONADO);
     sessionStorage.removeItem(CHAVE_PACIENTE_PRONTUARIO_SELECIONADO);
     const hoje = new Date();
@@ -45,6 +46,7 @@ export function iniciarProcedimentos() {
     let pacientes;
     let prontuarios;
     let pacienteSelecionadoId = '';
+    let prontuarioEmEdicaoId = null;
     try {
         pacientes = obterPacientes();
         prontuarios = carregarProntuarios();
@@ -96,6 +98,43 @@ export function iniciarProcedimentos() {
         desenharHistorico();
     }
 
+    function iniciarEdicao(prontuario) {
+        const paciente = pacientes.find(item => item.id === prontuario.pacienteId);
+        if (!paciente) {
+            mensagem.textContent = 'Não foi possível localizar o pet deste prontuário.';
+            mensagem.classList.add('erro');
+            return;
+        }
+
+        prontuarioEmEdicaoId = prontuario.id;
+        selecionarPaciente(paciente);
+        document.getElementById('prontuario-data').value = prontuario.data;
+        document.getElementById('prontuario-tipo').value = prontuario.tipo;
+        document.getElementById('prontuario-procedimento').value = prontuario.procedimento;
+        document.getElementById('prontuario-profissional').value = prontuario.profissional;
+        document.getElementById('prontuario-peso').value = prontuario.peso;
+        document.getElementById('prontuario-diagnostico').value = prontuario.diagnostico;
+        document.getElementById('prontuario-conduta').value = prontuario.conduta;
+        botaoSalvar.textContent = 'Salvar alterações';
+        botaoCancelarEdicao.hidden = false;
+        mensagem.textContent = 'Editando prontuário.';
+        mensagem.classList.remove('erro');
+        document.getElementById('prontuario-procedimento').focus();
+    }
+
+    function cancelarEdicao() {
+        prontuarioEmEdicaoId = null;
+        form.reset();
+        document.getElementById('prontuario-data').value = dataLocal;
+        const paciente = pacientes.find(item => item.id === pacienteSelecionadoId);
+        campoPaciente.value = paciente
+            ? `${paciente.nome} · ${paciente.especie} — ${paciente.tutor}`
+            : '';
+        campoPaciente.setCustomValidity(paciente ? '' : 'Selecione um pet da lista.');
+        botaoSalvar.textContent = 'Salvar na ficha';
+        botaoCancelarEdicao.hidden = true;
+    }
+
     function desenharHistorico() {
         const paciente = pacientes.find(item => item.id === pacienteSelecionadoId);
         if (!paciente) {
@@ -141,7 +180,10 @@ export function iniciarProcedimentos() {
                 <span class="selo">${escaparHtml(prontuario.tipo)}</span>
                 <h3>${escaparHtml(prontuario.procedimento)}</h3>
               </div>
-              <time datetime="${escaparHtml(prontuario.data)}">${escaparHtml(prontuario.data.split('-').reverse().join('/'))}</time>
+              <div class="prontuario-registro-data">
+                <time datetime="${escaparHtml(prontuario.data)}">${escaparHtml(prontuario.data.split('-').reverse().join('/'))}</time>
+                <button class="btn-secundario prontuario-editar" type="button" data-prontuario-id="${escaparHtml(prontuario.id)}" aria-label="Editar prontuário de ${escaparHtml(prontuario.procedimento)}">Editar prontuário</button>
+              </div>
             </div>
             <p class="prontuario-profissional">Doutor(a): ${escaparHtml(prontuario.profissional)}</p>
             ${prontuario.diagnostico ? `<div class="prontuario-detalhe"><strong>Avaliação</strong><p>${escaparHtml(prontuario.diagnostico)}</p></div>` : ''}
@@ -165,12 +207,25 @@ export function iniciarProcedimentos() {
         const paciente = pacientes.find(item => item.id === opcao.dataset.pacienteId);
         if (paciente) selecionarPaciente(paciente);
     });
+    lista.addEventListener('click', evento => {
+        const botao = evento.target.closest('[data-prontuario-id]');
+        if (!botao) return;
+
+        const prontuario = prontuarios.find(item => item.id === botao.dataset.prontuarioId);
+        if (prontuario) iniciarEdicao(prontuario);
+    });
+    botaoCancelarEdicao.addEventListener('click', () => {
+        cancelarEdicao();
+        mensagem.textContent = 'Edição cancelada.';
+        mensagem.classList.remove('erro');
+        desenharHistorico();
+    });
     filtroHistorico.addEventListener('input', desenharHistorico);
     form.addEventListener('submit', evento => {
         evento.preventDefault();
         const peso = document.getElementById('prontuario-peso').value;
         const novoProntuario = {
-            id: gerarIdentificador('FICHA', prontuarios.map(prontuario => prontuario.id)),
+            id: prontuarioEmEdicaoId || gerarIdentificador('FICHA', prontuarios.map(prontuario => prontuario.id)),
             pacienteId: pacienteSelecionadoId,
             data: document.getElementById('prontuario-data').value,
             tipo: document.getElementById('prontuario-tipo').value,
@@ -182,7 +237,9 @@ export function iniciarProcedimentos() {
         };
 
         try {
-            const prontuariosAtualizados = [novoProntuario, ...prontuarios];
+            const prontuariosAtualizados = prontuarioEmEdicaoId
+                ? prontuarios.map(prontuario => prontuario.id === prontuarioEmEdicaoId ? novoProntuario : prontuario)
+                : [novoProntuario, ...prontuarios];
             salvarProntuarios(prontuariosAtualizados);
             prontuarios = prontuariosAtualizados;
         } catch (erro) {
@@ -194,13 +251,12 @@ export function iniciarProcedimentos() {
         document.getElementById('total-registros-prontuario').textContent = prontuarios.length;
         document.getElementById('total-procedimentos-prontuario').textContent =
             prontuarios.filter(prontuario => prontuario.tipo === 'Procedimento').length;
+        const estavaEditando = Boolean(prontuarioEmEdicaoId);
+        cancelarEdicao();
         filtroHistorico.value = '';
-        document.getElementById('prontuario-procedimento').value = '';
-        document.getElementById('prontuario-profissional').value = '';
-        document.getElementById('prontuario-peso').value = '';
-        document.getElementById('prontuario-diagnostico').value = '';
-        document.getElementById('prontuario-conduta').value = '';
-        mensagem.textContent = 'Atendimento salvo na ficha médica.';
+        mensagem.textContent = estavaEditando
+            ? 'Alterações salvas na ficha médica.'
+            : 'Atendimento salvo na ficha médica.';
         mensagem.classList.remove('erro');
         desenharHistorico();
     });
