@@ -42,7 +42,7 @@ async function carregarPagina() {
 
   menu.classList.toggle('oculto', rota.publica === true && !logado);
 
-  document.querySelectorAll('#menu nav a').forEach(link => {
+  document.querySelectorAll('#menu a[href]').forEach(link => {
     const ativo = link.getAttribute('href') === hash;
     link.classList.toggle('ativo', ativo);
     link.querySelectorAll('i').forEach(icone => {

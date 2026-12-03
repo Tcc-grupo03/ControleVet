@@ -1,6 +1,7 @@
 export const rotas = {
   '#login':          { pagina: 'pages/login.html',      titulo: 'Entrar',          publica: true },
   '#cadastro':       { pagina: 'pages/em-breve.html',   titulo: 'Criar conta',     publica: true },
+  '#perfil':         { pagina: 'pages/em-breve.html',   titulo: 'Perfil da conta' },
   '#visao-geral':    { pagina: 'pages/visao-geral.html', titulo: 'Visão geral' },
   '#agenda':         { pagina: 'pages/agenda.html',   titulo: 'Agenda' },
   '#pacientes':      { pagina: 'pages/pacientes.html',  titulo: 'Pacientes' },
