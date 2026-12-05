@@ -25,13 +25,13 @@
           <input id="cliente-nome" type="text" required maxlength="120" autocomplete="name">
         </label>
         <label>Telefone *
-          <input id="cliente-telefone" type="tel" required maxlength="30" autocomplete="tel">
+          <input id="cliente-telefone" type="tel" required maxlength="30" autocomplete="tel" placeholder="(99) 99999-9999">
         </label>
         <label>E-mail
-          <input id="cliente-email" type="email" maxlength="120" autocomplete="email">
+          <input id="cliente-email" type="email" maxlength="120" autocomplete="email" placeholder="exemplo@dominio.com">
         </label>
-        <label>CPF
-          <input id="cliente-cpf" type="text" maxlength="14" autocomplete="off">
+        <label>CPF *
+          <input id="cliente-cpf" type="text" required minlength="14" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
         </label>
         <label class="cliente-endereco">Endereço
           <input id="cliente-endereco" type="text" maxlength="180" autocomplete="street-address">
@@ -49,8 +49,8 @@
       <div id="lista-pets-form" class="clientes-pets-form">
         <div class="cliente-pet-form">
           <div class="cliente-pet-campos">
-            <label>Nome do pet *
-              <input class="pet-nome" type="text" required maxlength="80">
+            <label>Nome do pet
+              <input class="pet-nome" type="text" maxlength="80" placeholder="Sem nome definido">
             </label>
             <label>Espécie *
               <select class="pet-especie" required>
@@ -63,8 +63,8 @@
                 <option>Outra</option>
               </select>
             </label>
-            <label>Raça *
-              <input class="pet-raca" type="text" required maxlength="80">
+            <label>Raça
+              <input class="pet-raca" type="text" maxlength="80" placeholder="Sem raça definida">
             </label>
             <div class="cliente-pet-visita">
               <button class="btn-secundario btn-visita-pet" type="button">＋ Registrar data de visita</button>
@@ -91,7 +91,7 @@
         <h2 id="titulo-lista-clientes">Clientes cadastrados</h2>
         <p class="texto-apoio">Contatos demonstrativos podem ser editados para informar os dados corretos.</p>
       </div>
-      <input id="filtro-clientes" type="search" aria-label="Buscar clientes ou pets" placeholder="Buscar cliente, telefone ou pet">
+      <input id="filtro-clientes" type="search" aria-label="Buscar clientes por nome, telefone, CPF ou pet" placeholder="Buscar cliente, telefone, CPF ou pet">
     </header>
 
     <div class="clientes-tabela-contorno">
@@ -100,6 +100,7 @@
           <tr>
             <th>Cliente</th>
             <th>Telefone</th>
+            <th>CPF</th>
             <th>Pets</th>
             <th>Qtd.</th>
             <th>Ações</th>

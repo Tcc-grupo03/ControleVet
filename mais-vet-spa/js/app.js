@@ -1,8 +1,10 @@
 import { iniciarPacientes } from "./pacientes.js";
 import { iniciarProcedimentos } from "./procedimentos.js";
 import { iniciarClientes } from "./clientes.js";
-import { rotas } from "./rotas.js";
 import { iniciarAgenda} from "./agenda.js";
+import { iniciarVisaoGeral } from "./visao-geral.js";
+import { rotas } from "./rotas.js";
+
 
 const conteudo = document.getElementById('conteudo');
 const menu = document.getElementById('menu');
@@ -93,6 +95,7 @@ function iniciarLogin() {
 
 const iniciadores = {
   '#login': iniciarLogin,
+  '#visao-geral': iniciarVisaoGeral,
   '#pacientes': iniciarPacientes,
   '#procedimentos': iniciarProcedimentos,
   '#clientes': iniciarClientes,
