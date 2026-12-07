@@ -5,16 +5,69 @@
       <p class="texto-apoio">Organize os atendimentos da Clínica Viva Pet · Unidade Jardins</p>
     </div>
     <div class="agenda-acoes">
-      <button class="btn-secundario" type="button">＋ Bloquear horário</button>
-      <button class="btn-primario" type="button">＋ Novo agendamento</button>
+      <button id="agenda-novo-agendamento" class="btn-primario" type="button" aria-expanded="false" aria-controls="agenda-formulario">＋ Novo agendamento</button>
     </div>
+  </section>
+
+  <p id="agenda-mensagem" class="agenda-mensagem" role="status" aria-live="polite"></p>
+
+  <section id="agenda-formulario" class="bloco agenda-formulario oculto" aria-labelledby="agenda-formulario-titulo" hidden>
+    <header class="agenda-formulario-cabecalho">
+      <div>
+        <h2 id="agenda-formulario-titulo">Novo agendamento</h2>
+        <p class="texto-apoio">O atendimento ocupa uma vaga de 30 minutos. Para hoje, o horário pode ser agendado até 15 minutos após seu início (ex.: 13:00 até 13:15).</p>
+      </div>
+    </header>
+    <form id="form-agendamento">
+      <div class="agenda-form-grid">
+        <label>Cliente cadastrado *
+          <select id="agendamento-cliente" required>
+            <option value="" selected disabled>Selecione um cliente</option>
+          </select>
+        </label>
+        <label>Pet *
+          <select id="agendamento-paciente" required disabled>
+            <option value="">Selecione primeiro um cliente</option>
+          </select>
+        </label>
+        <label>Data *
+          <input id="agendamento-data" type="date" required>
+        </label>
+        <label>Horário disponível *
+          <select id="agendamento-hora" required>
+            <option value="">Selecione uma data</option>
+          </select>
+        </label>
+        <label>Profissional *
+          <select id="agendamento-profissional" required></select>
+        </label>
+      </div>
+
+      <fieldset class="agenda-tipos">
+        <legend>Procedimentos (selecione até 6) *</legend>
+        <div class="agenda-tipos-opcoes">
+          <label><input type="checkbox" name="agendamento-tipo" value="Consulta"> Consulta</label>
+          <label><input type="checkbox" name="agendamento-tipo" value="Vacinação"> Vacinação</label>
+          <label><input type="checkbox" name="agendamento-tipo" value="Exame"> Exame</label>
+          <label><input type="checkbox" name="agendamento-tipo" value="Procedimento"> Procedimento</label>
+          <label><input type="checkbox" name="agendamento-tipo" value="Retorno"> Retorno</label>
+          <label><input type="checkbox" name="agendamento-tipo" value="Outro"> Outro</label>
+        </div>
+      </fieldset>
+
+      <div class="agenda-form-rodape">
+        <p id="agenda-form-mensagem" class="agenda-form-mensagem" role="status" aria-live="polite"></p>
+        <button id="agenda-cancelar-agendamento" class="btn-secundario" type="button">Cancelar</button>
+        <button class="btn-primario" type="submit">Salvar agendamento</button>
+      </div>
+    </form>
   </section>
 
   <section class="cards" aria-label="Resumo dos atendimentos">
     <article class="card"><span>Atendimentos hoje</span><strong id="agenda-total">0</strong></article>
     <article class="card"><span>Confirmados</span><strong id="agenda-confirmados">0</strong></article>
     <article class="card"><span>Aguardando confirmação</span><strong id="agenda-aguardando">0</strong></article>
-    <article class="card"><span>Vagas disponíveis</span><strong id="agenda-vagas">5</strong></article>
+    <article class="card"><span>Vagas disponíveis</span><strong id="agenda-vagas">20</strong></article>
   </section>
 
   <section class="agenda-filtros" aria-label="Filtros da agenda">
@@ -24,18 +77,20 @@
       <button class="agenda-seta" id="agenda-dia-proximo" type="button" aria-label="Próximo dia">›</button>
       <button class="btn-secundario" id="agenda-hoje" type="button">Hoje</button>
     </div>
-    <input type="search" aria-label="Buscar paciente ou tutor" placeholder="Buscar paciente ou tutor">
-    <select aria-label="Filtrar por profissional">
-      <option>Todos os profissionais</option>
+    <input id="agenda-busca" type="search" aria-label="Buscar paciente, tutor ou procedimento" placeholder="Buscar paciente, tutor ou procedimento">
+    <select id="agenda-filtro-profissional" aria-label="Filtrar por profissional">
+      <option value="">Todos os profissionais</option>
       <option>Dra. Marina Costa</option>
       <option>Dr. Rafael Alves</option>
       <option>Dra. Beatriz Souza</option>
     </select>
-    <select aria-label="Filtrar por situação">
-      <option>Todas as situações</option>
-      <option>Confirmado</option>
-      <option>Aguardando</option>
-      <option>Concluído</option>
+    <select id="agenda-filtro-status" aria-label="Filtrar por situação">
+      <option value="">Todas as situações</option>
+      <option value="aguardando">Aguardando</option>
+      <option value="confirmado">Confirmado</option>
+      <option value="em-atendimento">Em atendimento</option>
+      <option value="concluido">Concluído</option>
+      <option value="cancelado">Cancelado</option>
     </select>
   </section>
 
@@ -50,6 +105,6 @@
     </header>
 
       <div id="agenda-lista"></div>
-      
+
   </section>
 </div>
