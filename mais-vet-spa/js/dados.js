@@ -216,6 +216,7 @@ const  STATUS_AGENDAMENTO = ['aguardando', 'confirmado', 'em-atendimento', 'conc
 
  export function salvarAgenda(agenda) {
   localStorage.setItem(CHAVE_AGENDA, JSON.stringify(agenda));
+  window.dispatchEvent(new CustomEvent('maisvet-agenda-atualizada'));
 }
 
 export function carregarAgenda() {
