@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1279 408" width="1279" height="408">
+  <defs>
+    <style>
+      .brand-main {
+        font-family: 'Montserrat', 'Poppins', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 700;
+        font-size: 270px;
+        letter-spacing: -4px;
+      }
+      .brand-sub {
+        font-family: 'Montserrat', 'Poppins', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 400;
+        font-size: 62px;
+        letter-spacing: 14px;
+      }
+    </style>
+  </defs>
+
+  
+  <text x="18" y="268" class="brand-main">
+    <tspan fill="#FFFFFF">Mais</tspan><tspan fill="#10B27C">VET</tspan>
+  </text>
+
+  
+  <text x="26" y="380" class="brand-sub" fill="#FFFFFF">SISTEMA WEB</text>
+</svg>
