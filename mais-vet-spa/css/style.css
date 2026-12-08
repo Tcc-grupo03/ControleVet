@@ -179,7 +179,6 @@ a:hover {
 .cabecalho-menu {
   display: flex;
   align-items: center;
-  gap: var(--espaco-4);
 }
 
 .btn-menu {
