@@ -1,5 +1,5 @@
 ﻿:root {
-  --cor-fundo-pagina: #f4f6f8;
+  --cor-fundo-pagina: linear-gradient( 232deg, #315f3b47, transparent);
   --cor-texto-principal: #1f2933;
   --cor-primaria: #0f766e;
   --cor-primaria-escura: #0f3d3a;
